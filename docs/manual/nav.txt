@@ -1,0 +1,31 @@
+# Start
+index.md | Overview
+../INSTALL-LINUX.md | Install on Linux
+../INSTALL-ANDROID.md | Install on Android
+first-steps.md | Your first ten minutes
+../SYNC-CLOUDFLARE-R2.md | Sync your devices
+
+# Every day
+add-and-find.md | Add and find things
+reminders-and-calendar.md | Reminders and calendar
+renewals.md | Bills, subscriptions, domains
+notes-and-files.md | Notes, files and work log
+passwords.md | Passwords and 2FA codes
+autofill.md | Autofill
+
+# Servers
+servers.md | Add and watch servers
+terminal.md | The terminal
+server-tools.md | Files, Docker and other tools
+screen.md | See another computer's screen
+claude-code.md | Claude Code from anywhere
+
+# Look after it
+backups.md | Backups and lost devices
+../../SECURITY.md | Security
+troubleshooting.md | Problems and questions
+
+# Reference
+commands.md | Commands
+settings.md | Settings
+../SPEC.md | How the data is stored

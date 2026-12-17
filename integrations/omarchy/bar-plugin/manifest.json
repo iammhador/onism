@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.iammhador.vault-pulse",
+  "name": "ONISM Pulse",
+  "version": "1.0.0",
+  "author": "iammhador",
+  "license": "MIT",
+  "description": "The vault CLI at a glance: a lock that shows whether your encrypted notes and credentials are open, a count of reminders due in the next 24 hours (red when one is overdue), and a hover card with what's next, sync state and quick actions.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "ONISM Pulse",
+    "description": "ONISM lock state and reminders due soon, with search, add, log, sync and lock.",
+    "category": "System",
+    "aliases": [
+      "vault",
+      "passwords",
+      "reminders",
+      "notes"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "pollSeconds": 20,
+      "showCount": true,
+      "upcoming": 5
+    },
+    "schema": [
+      { "key": "pollSeconds", "type": "integer", "label": "Check every (s)", "min": 10, "max": 300, "step": 5, "defaultValue": 20, "description": "Only vault status and vault agenda are polled; neither keeps the vault unlocked." },
+      { "key": "showCount", "type": "boolean", "label": "Show reminders due in 24 h", "defaultValue": true },
+      { "key": "upcoming", "type": "integer", "label": "Reminders in the card", "min": 1, "max": 10, "step": 1, "defaultValue": 5 }
+    ]
+  }
+}

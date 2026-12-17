@@ -1,0 +1,6 @@
+#!/data/data/com.termux/files/usr/bin/bash
+source "$HOME/.vault/vault-phone-lib.sh"
+ensure_unlocked || exit 0
+out=$(vault sync 2>&1) || true
+vault notify >/dev/null 2>&1 || true
+toast "$out"

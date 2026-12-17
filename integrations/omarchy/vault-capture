@@ -1,0 +1,175 @@
+#!/bin/bash
+# SUPER+ALT+N: add something step by step. What is it, where does it go, the
+# title, then only what that kind of thing needs (a time, a tag, a username).
+# Nothing to remember: every step is a menu or a labelled box.
+#
+# "Quick line" in the first menu keeps the old one-line capture:
+#   @webshop fix the logo +sam
+set -uo pipefail
+source "$(dirname "$(readlink -f "$0")")/vault-lib.sh"
+
+pick() { omarchy-menu-select "$1" -- --width "${2:-600}"; } # options on stdin
+ask() { omarchy-menu-input "$1" --width "${2:-680}"; }
+label() { printf '%s' "${1%%$'\t'*}"; }
+blank() { [[ -z ${1//[[:space:]]/} ]]; }
+
+# ---- 1. what --------------------------------------------------------------
+kind=$(pick "ONISM  ·  add" 520 <<EOF
+$(printf '\U000f11d7')	Note	anything to remember
+$(printf '\U000f009c')	Reminder	something with a time
+$(printf '\U000f000e')	Meeting	time, who, agenda
+$(printf '\U000f0306')	Password	a website or app login
+$(printf '\U000f0339')	Link	a URL worth keeping
+$(printf '\U000f039d')	Work log	a line about what you did today
+$(printf '\U000f048b')	Server	host, user, password
+$(printf '\U000f0169')	Secret key	one value, like an API key
+$(printf '\U000f0241')	Quick line	type it all on one line
+$(printf '\U000f0208')	Open the app	SUPER+ALT+A
+$(printf '\U000f02d7')	Guide	how everything works
+EOF
+) || exit 0
+kind=$(label "$kind")
+
+case $kind in
+"Open the app") exec vault-app ;;
+Guide)
+  vault_term "ONISM guide" vault guide
+  exit 0
+  ;;
+"Quick line")
+  line=$(ask "ONISM  ·  @where type !when +tag text") || exit 0
+  blank "$line" && exit 0
+  vault_ensure_unlocked || exit 0
+  # The line goes through stdin so it never appears in another process's argv.
+  out=$(printf '%s' "$line" | vault add --stdin 2>&1)
+  case $? in
+  0) vault_notify "Saved" "${out#saved · }" ;;
+  5) # A login/server/env needs its secret typed where nobody can see it.
+    vault_term "ONISM add" bash -c 'printf "%s" "$1" | vault add --stdin; echo; read -rsn1 -p "press any key"' _ "$line"
+    ;;
+  *) vault_notify "Not saved" "${out#vault: }" critical ;;
+  esac
+  exit 0
+  ;;
+esac
+
+vault_ensure_unlocked || exit 0
+
+# ---- 2. where -------------------------------------------------------------
+where=$(vault_pick_place "$kind  ·  where?") || exit 0
+here="@${where##*/}"
+
+# ---- 3. the rest, by kind ---------------------------------------------------
+when_menu() {
+  local w
+  w=$(pick "$1  ·  when?" 460 <<EOF
+In 1 hour
+Today 18:00
+Tomorrow 10:00
+Tomorrow 15:00
+Monday 10:00
+Type a day and time…
+EOF
+  ) || return 1
+  case $w in
+  "In 1 hour") echo "+1h" ;;
+  "Today 18:00") echo "today 18:00" ;;
+  "Tomorrow 10:00") echo "tomorrow 10:00" ;;
+  "Tomorrow 15:00") echo "tomorrow 15:00" ;;
+  "Monday 10:00") echo "mon 10:00" ;;
+  *) ask "When?  e.g. fri 15:00 · 25/12 10:00 · +2h" 560 ;;
+  esac
+}
+
+tag_menu() {
+  local t
+  t=$( (printf 'No tag\n'; vault tags --menu 2>/dev/null | head -15; printf '\U000f0415\tNew tag…\n') | pick "Tag?  (Enter for none)" 460) || return 1
+  t=$(label "$t")
+  case $t in
+  "No tag") echo "" ;;
+  "New tag…") ask "Tag (e.g. sam)" 460 || echo "" ;;
+  *) echo "${t#\#}" ;;
+  esac
+}
+
+title="" body="" when="" tag="" user="" url="" host="" with="" type=""
+case $kind in
+Note)
+  type=note
+  title=$(ask "Note for $here") || exit 0
+  tag=$(tag_menu) || exit 0
+  ;;
+Reminder)
+  type=reminder
+  title=$(ask "Remind me to…  ($here)") || exit 0
+  when=$(when_menu "$title") || exit 0
+  tag=$(tag_menu) || exit 0
+  ;;
+Meeting)
+  type=meeting
+  title=$(ask "Meeting about…  ($here)") || exit 0
+  when=$(when_menu "$title") || exit 0
+  with=$(ask "With whom?  (Enter to skip)" 520) || with=""
+  ;;
+Password)
+  type=login
+  title=$(ask "Site or app  (e.g. Gmail, cPanel)" 560) || exit 0
+  user=$(ask "Username or email for $title" 560) || user=""
+  url=$(ask "Website  (Enter to skip)" 560) || url=""
+  ;;
+Server)
+  type=server
+  title=$(ask "Server name  (e.g. acme production)" 560) || exit 0
+  host=$(ask "Host or IP" 560) || exit 0
+  user=$(ask "User  (Enter to skip)" 560) || user=""
+  ;;
+"Secret key")
+  type=env
+  title=$(ask "Name  (e.g. STRIPE_SECRET_KEY)" 560) || exit 0
+  ;;
+Link)
+  type=link
+  url=$(ask "URL" 680) || exit 0
+  [[ $url == http://* || $url == https://* ]] || url="https://$url"
+  title=$(ask "What is it?  (Enter to use the address)" 560) || title=""
+  if blank "$title"; then
+    title=${url#*://}
+    title=${title#www.}
+    title=${title%%/*}
+  fi
+  ;;
+"Work log")
+  text=$(ask "Work log  ·  $here") || exit 0
+  blank "$text" && exit 0
+  if out=$(printf '@%s %s' "$where" "$text" | vault log --stdin 2>&1); then
+    vault_notify "Logged" "${out#logged · }"
+  else
+    vault_notify "Not logged" "${out#vault: }" critical
+  fi
+  exit 0
+  ;;
+*) exit 0 ;;
+esac
+blank "$title" && exit 0
+
+form=$(jq -n --arg type "$type" --arg where "$where" --arg title "$title" --arg body "$body" \
+  --arg when "$when" --arg tag "$tag" --arg user "$user" --arg url "$url" --arg host "$host" --arg with "$with" '
+  {type: $type, where: $where, title: $title, body: $body, when: $when,
+   tags: (if $tag == "" then [] else [$tag] end),
+   fields: ([{k: "user", v: $user}, {k: "url", v: $url}, {k: "host", v: $host}, {k: "with", v: $with}] | map(select(.v != "")))}')
+
+case $type in
+login | server | env)
+  # The secret is typed in a terminal, hidden; Enter generates a password.
+  f=$(mktemp "${XDG_RUNTIME_DIR:-/tmp}/vault-form.XXXXXX")
+  printf '%s' "$form" >"$f"
+  vault_term "ONISM add" bash -c 'vault add --form <"$1"; s=$?; rm -f "$1"; echo; [ $s = 0 ] && sleep 1.5 || read -rsn1 -p "press any key"' _ "$f"
+  ;;
+*)
+  if out=$(printf '%s' "$form" | vault add --form 2>&1); then
+    vault_notify "Saved" "${out#saved · }"
+  else
+    vault_notify "Not saved" "${out#vault: }" critical
+  fi
+  ;;
+esac

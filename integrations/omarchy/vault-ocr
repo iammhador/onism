@@ -1,0 +1,38 @@
+#!/bin/bash
+# SUPER+ALT+T: select part of the screen; its text (OCR) becomes a note.
+# The first line is the title, everything is the body. Pick where it goes.
+set -uo pipefail
+source "$(dirname "$(readlink -f "$0")")/vault-lib.sh"
+
+for c in slurp grim tesseract; do
+  command -v "$c" >/dev/null || { vault_notify "ONISM" "$c is not installed" critical; exit 1; }
+done
+
+# Freeze the screen while selecting, like Omarchy's own text capture.
+hyprpicker -r -z >/dev/null 2>&1 &
+freeze=$!
+trap 'kill $freeze 2>/dev/null' EXIT
+sleep .1
+region=$(slurp 2>/dev/null) || exit 0
+[[ -n $region ]] || exit 0
+text=$(grim -g "$region" - | tesseract stdin stdout --oem 1 --psm 6 -l "${OMARCHY_OCR_LANGS:-eng}" --dpi 300 -c preserve_interword_spaces=1 2>/dev/null)
+kill $freeze 2>/dev/null
+text=$(sed -e 's/[[:space:]]*$//' <<<"$text" | sed -e '/./,$!d') # trim trailing spaces and leading blank lines
+if [[ -z ${text//[[:space:]]/} ]]; then
+  vault_notify "No text found" "Try a larger or clearer area"
+  exit 0
+fi
+
+vault_ensure_unlocked || exit 0
+where=$(vault_pick_place "Screenshot text  ·  where?") || exit 0
+first=$(head -1 <<<"$text")
+title=$(omarchy-menu-input "Title  (Enter: \"${first:0:40}\")" --width 680) || title=""
+[[ -n ${title//[[:space:]]/} ]] || title=${first:0:80}
+
+form=$(jq -n --arg where "$where" --arg title "$title" --arg body "$text" \
+  '{type: "note", where: $where, title: $title, body: $body, tags: ["screenshot"]}')
+if out=$(printf '%s' "$form" | vault add --form 2>&1); then
+  vault_notify "Saved" "${out#saved · }"
+else
+  vault_notify "Not saved" "${out#vault: }" critical
+fi

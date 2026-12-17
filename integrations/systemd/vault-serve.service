@@ -1,0 +1,12 @@
+[Unit]
+Description=ONISM: web app on http://127.0.0.1:8787 (local only)
+After=default.target
+
+[Service]
+ExecStart=%h/.local/bin/onism serve --port 8787
+Restart=on-failure
+RestartSec=5
+Nice=5
+
+[Install]
+WantedBy=default.target

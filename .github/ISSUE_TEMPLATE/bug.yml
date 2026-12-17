@@ -1,0 +1,60 @@
+name: Something doesn't work
+description: Report a bug
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste a password, a key, your passphrase, the address with `#token=`, or a file from your ONISM folder.** Everybody can read this page. Look at screenshots too before you add them.
+
+        Is it a security problem? Please [report it privately](https://github.com/iammhador/onism/security/advisories/new).
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you do, and what happened?
+      description: Step by step. Copy the message you saw.
+      placeholder: |
+        1. I opened Settings → Sync
+        2. I selected Connect sync
+        3. It said: …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: ONISM version
+      description: Settings → App, or the command `onism version`
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Linux, in the browser
+        - Linux, in the terminal
+        - Android app
+        - Termux
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Your system
+      description: "Linux: distribution and desktop. Android: phone model and Android version."
+      placeholder: Ubuntu 26.04, GNOME, Firefox
+    validations:
+      required: true
+  - type: checkboxes
+    id: clean
+    attributes:
+      label: Before you send
+      options:
+        - label: There are no passwords, keys, tokens, real server addresses or vault files in this report.
+          required: true

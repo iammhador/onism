@@ -1,0 +1,5 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Opens ONISM, the web app on 127.0.0.1.
+source "$HOME/.vault/vault-phone-lib.sh"
+termux-wake-lock 2>/dev/null || true
+vault serve --open --detach >/dev/null 2>&1 || toast "vault serve failed"

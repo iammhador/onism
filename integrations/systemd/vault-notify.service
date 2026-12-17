@@ -1,0 +1,6 @@
+[Unit]
+Description=ONISM: reminder notifications
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/onism notify

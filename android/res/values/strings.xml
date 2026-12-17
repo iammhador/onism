@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">ONISM</string>
+    <string name="sc_add">Add</string>
+    <string name="sc_days">Days</string>
+    <string name="sc_all">All</string>
+    <string name="sc_ssh">SSH</string>
+    <string name="sc_renew">Renewals</string>
+    <string name="channel_reminders">Reminders and meetings</string>
+    <string name="channel_saves">Saved logins</string>
+    <string name="channel_servers">Servers and websites</string>
+    <string name="channel_claude">Claude Code</string>
+    <string name="channel_morning">Morning summary</string>
+    <string name="channel_sessions">Open connections</string>
+    <string name="widget_desc">Next meeting or reminder, and quick add</string>
+    <string name="share_label">Save to Onism</string>
+    <string name="bio_title">Unlock Onism</string>
+    <string name="bio_enable_title">Use fingerprint for Onism</string>
+    <string name="bio_cancel">Use passphrase</string>
+</resources>

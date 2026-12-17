@@ -1,0 +1,13 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# One-line capture: @where type !when #tag text
+source "$HOME/.vault/vault-phone-lib.sh"
+line=$(ask "Onism · @where type !when #tag text") || exit 0
+[[ -n ${line//[[:space:]]/} ]] || exit 0
+ensure_unlocked || exit 0
+out=$(printf '%s' "$line" | vault add --stdin 2>&1); rc=$?
+if (( rc == 5 )); then
+  # login / server / env: ask for the secret (empty = generate)
+  secret=$(ask "Password or value (empty = generate)" password) || exit 0
+  out=$(printf '%s' "$line" | vault --pass-fd 3 add --stdin 3< <(printf '%s\n' "$secret") 2>&1); rc=$?
+fi
+if (( rc == 0 )); then toast "${out#saved · }"; else toast "${out#vault: }"; fi

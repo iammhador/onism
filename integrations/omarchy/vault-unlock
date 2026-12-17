@@ -1,0 +1,10 @@
+#!/bin/bash
+# Unlock in a floating terminal (bar widget right-click). If the vault isn't
+# set up yet, opens `vault init` instead.
+set -uo pipefail
+source "$(dirname "$(readlink -f "$0")")/vault-lib.sh"
+if ! vault status --json >/dev/null 2>&1; then
+  vault_term "ONISM setup" bash -c 'vault init; echo; read -rsn1 -p "press any key"'
+  exit 0
+fi
+vault_ensure_unlocked "${1:-}"

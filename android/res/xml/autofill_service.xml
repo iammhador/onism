@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ONISM as Android's autofill service: chips above the keyboard (inline
+     suggestions, Android 11+) and the dropdown under login boxes. -->
+<autofill-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:settingsActivity="io.github.iammhador.vault.AppActivity"
+    android:supportsInlineSuggestions="true" />

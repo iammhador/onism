@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher icon, the picture: dog (made by android/tools/make-icons.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="24" android:viewportHeight="24">
+    <group android:pivotX="12" android:pivotY="12" android:scaleX="0.5" android:scaleY="0.5">
+        <path android:fillColor="#FFFFD9EC" android:fillType="evenOdd" android:pathData="M5.800 7.300C3 7.300 2.300 10 2.800 13.600C3 14.900 4.500 15 5 13.900ZM18.200 7.300C21 7.300 21.700 10 21.200 13.600C21 14.900 19.500 15 19 13.900Z" />
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M5 9.200Q5 7 7.600 7H16.400Q19 7 19 9.200V13.2C19 17.2 15.9 19.9 12 21.2C8.1 19.9 5 17.2 5 13.2ZM7.750 12.200a1.350 1.350 0 1 0 2.700 0a1.350 1.350 0 1 0-2.700 0ZM13.550 12.200a1.350 1.350 0 1 0 2.700 0a1.350 1.350 0 1 0-2.700 0ZM12 14.650a0.950 0.950 0 0 1 0.500 1.760l0.450 1.690h-1.900l0.450-1.690a0.950 0.950 0 0 1 0.500-1.760Z" />
+    </group>
+</vector>

@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#141828">
+<meta name="referrer" content="no-referrer">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="ONISM">
+<title>ONISM</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icons/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="preload" href="/fonts/Figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/style.css">
+<script src="/look.js"></script>
+</head>
+<body>
+
+<!-- Gate: 401 / server offline -->
+<section id="gate" class="screen gate" hidden>
+  <div class="screen-inner">
+    <img class="brand-mark" src="/icons/icon.svg" alt="" width="72" height="72">
+    <h1 class="gate-title">ONISM</h1>
+    <p class="label" id="gate-label">Not connected</p>
+    <p class="gate-msg" id="gate-msg"></p>
+    <pre class="gate-cmd"><code id="gate-cmd">onism serve --open</code></pre>
+    <button class="btn btn-ghost" id="gate-retry" type="button">Retry</button>
+  </div>
+</section>
+
+<!-- Lock screen -->
+<section id="lock" class="screen lock" hidden>
+  <div class="lock-sky" aria-hidden="true"><i></i><i></i><i></i></div>
+  <form class="screen-inner" id="lock-form" autocomplete="on">
+    <div class="lock-head">
+      <span class="lock-pill"><span class="dot red pulse" aria-hidden="true"></span><span class="label">Locked</span></span>
+      <span class="label lock-hello" id="lock-hello"></span>
+    </div>
+    <div class="lock-time" aria-hidden="true">
+      <span class="lock-clock" id="lock-clock">--:--</span>
+      <span class="lock-date" id="lock-date"></span>
+    </div>
+    <div class="lock-dial" id="lock-dial" aria-hidden="true">
+      <svg viewBox="0 0 220 220" width="220" height="220">
+        <circle class="dial-glow" cx="110" cy="110" r="62"/>
+        <g class="dial-spin slow"><circle class="dial-ring dash" cx="110" cy="110" r="104"/></g>
+        <g class="dial-ticks" id="lock-ticks"></g>
+        <g class="dial-spin"><circle class="dial-ring arc" cx="110" cy="110" r="74" pathLength="100"/><circle class="dial-dot" cx="184" cy="110" r="4"/></g>
+        <g class="dial-spin back"><circle class="dial-ring arc2" cx="110" cy="110" r="64" pathLength="100"/></g>
+      </svg>
+      <img class="brand-mark" src="/icons/icon.svg" alt="" width="72" height="72">
+    </div>
+    <h1 class="lock-title">ONISM</h1>
+    <p class="label lock-sub" id="lock-sub">Encrypted · local · yours</p>
+    <div id="lock-fields">
+      <input type="text" name="username" autocomplete="username" value="vault" hidden aria-hidden="true" tabindex="-1">
+      <label class="sr" for="lock-pass">Passphrase</label>
+      <input class="field field-lg" id="lock-pass" type="password" name="password"
+             autocomplete="current-password" placeholder="Passphrase" required
+             autocapitalize="off" autocorrect="off" spellcheck="false">
+      <p class="lock-msg" id="lock-msg" role="alert"></p>
+      <button class="btn btn-primary btn-block" id="lock-btn" type="submit">
+        <span>Unlock</span>
+      </button>
+    </div>
+  </form>
+  <div class="screen-inner lock-init" id="lock-init" hidden></div>
+</section>
+
+<!-- App -->
+<div id="app" class="app" hidden>
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-logo" src="/icons/icon.svg" alt="" width="28" height="28">
+      <span class="brand-word">ONISM</span>
+      <span class="dot red" id="brand-dot" title="Unlocked" aria-hidden="true"></span>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="help-btn" type="button" aria-label="Help and guide">
+        <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.6a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.1" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn" id="settings-btn" type="button" aria-label="Settings">
+        <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="15" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+      </button>
+      <button class="pill-btn" id="sync-btn" type="button" aria-label="Sync now" hidden>
+        <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v3h3M4 13a8 8 0 0 0 14.6 4.5M20 20v-3h-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span id="sync-text">Sync</span>
+        <span class="dot red sm" id="sync-err" hidden></span>
+      </button>
+      <button class="icon-btn" id="lock-now" type="button" aria-label="Lock">
+        <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="views">
+    <!-- TODAY -->
+    <section class="view" id="view-today" data-view="today">
+      <div class="today-head">
+        <div class="today-when">
+          <span class="label" id="clock-day">—</span>
+          <span class="today-date" id="clock-date">—</span>
+        </div>
+        <div class="doto today-clock" id="clock" aria-live="off">--:--</div>
+      </div>
+      <div class="today-stats" id="today-stats" aria-live="polite"></div>
+      <div class="today-cols">
+      <div class="today-col">
+      <div id="morning-box"></div>
+      <div id="renew-box"></div>
+      <h2 class="section-h" id="pin-h" hidden><span class="dot sm red" aria-hidden="true"></span><span class="label">Pinned</span></h2>
+      <div class="card rows" id="pin-list" hidden></div>
+
+      <h2 class="section-h" id="due-h"><span class="dot sm red" aria-hidden="true"></span><span class="label">Due</span></h2>
+      <div class="list" id="due-list"></div>
+
+      <h2 class="section-h" id="meet-h" hidden><span class="dot sm red" aria-hidden="true"></span><span class="label">Next meetings</span><span class="label count" id="meet-count"></span></h2>
+      <div class="list" id="meet-list"></div>
+
+      </div>
+      <div class="today-col">
+      <h2 class="section-h"><span class="dot sm" aria-hidden="true"></span><span class="label">Today's log</span><span class="label count" id="log-count"></span></h2>
+      <div id="log-list"></div>
+
+      <h2 class="section-h"><span class="dot sm" aria-hidden="true"></span><span class="label">Recent</span></h2>
+      <div class="card rows" id="recent-list"></div>
+      </div>
+      </div>
+    </section>
+
+    <!-- DAYS -->
+    <section class="view" id="view-days" data-view="days" hidden>
+      <div class="cal-head">
+        <button class="icon-btn" id="cal-prev" type="button" aria-label="Previous month">
+          <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button class="cal-title" id="cal-title" type="button" title="Back to today"><span class="doto" id="cal-month">—</span><span class="label" id="cal-year"></span></button>
+        <button class="icon-btn" id="cal-next" type="button" aria-label="Next month">
+          <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M9.5 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="chips" id="cal-modes" role="group" aria-label="Layout">
+        <button class="chip" type="button" data-mode="month" aria-pressed="true">Month</button>
+        <button class="chip" type="button" data-mode="list" aria-pressed="false">List</button>
+        <span class="cal-legend label"><i class="lg m"></i>meeting <i class="lg r"></i>reminder <i class="lg n"></i>note</span>
+      </div>
+      <div class="widget cal" id="cal-grid" role="grid" aria-label="Month"></div>
+      <div id="day-panel" class="day-panel"></div>
+    </section>
+
+    <!-- SEARCH / LIBRARY -->
+    <section class="view" id="view-search" data-view="search" hidden>
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <label class="sr" for="q">Search</label>
+        <input id="q" type="search" class="search-input" placeholder="Search" autocomplete="off"
+               autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search">
+      </div>
+      <div class="chips filter-bar scroll-x" id="filter-bar">
+        <button class="chip filter-btn" id="filter-btn" type="button" aria-expanded="false" aria-controls="filter-panel"><svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M4 6.5h16M7 12h10M10 17.5h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Filters</span><span class="chip-n" id="filter-n"></span></button>
+        <span class="filter-on" id="filter-on"></span>
+      </div>
+      <div class="filter-panel" id="filter-panel" hidden>
+        <span class="label filter-l">Place</span>
+        <div class="chips scroll-x" id="place-chips" role="group" aria-label="Filter by place"></div>
+        <span class="label filter-l">Type</span>
+        <div class="chips scroll-x" id="type-chips" role="group" aria-label="Filter by type"></div>
+        <span class="label filter-l" id="tag-l">Tag</span>
+        <div class="chips scroll-x" id="tag-chips" role="group" aria-label="Filter by tag"></div>
+      </div>
+      <div class="result-bar">
+        <span class="result-meta label" id="result-meta"></span>
+        <button class="sort-btn label" id="place-btn" type="button" hidden>Project page</button>
+        <button class="sort-btn label" id="sort-btn" type="button">Sort · updated</button>
+      </div>
+      <div id="results" class="groups"></div>
+      <button class="btn btn-ghost btn-block" id="more-btn" type="button" hidden>Show more</button>
+    </section>
+
+    <!-- SERVERS -->
+    <section class="view" id="view-servers" data-view="servers" hidden></section>
+
+    <!-- ADD -->
+    <section class="view" id="view-add" data-view="add" hidden>
+      <div class="add-top">
+        <div class="chips" id="add-modes" role="group" aria-label="How to add">
+          <button class="chip" type="button" data-mode="form" aria-pressed="true">Form</button>
+          <button class="chip" type="button" data-mode="line" aria-pressed="false">Quick line</button>
+        </div>
+        <button class="sort-btn label" id="add-help" type="button">How it works</button>
+      </div>
+      <form id="easy-form" class="easy" autocomplete="off" novalidate></form>
+      <form id="add-form" autocomplete="off" hidden>
+        <div class="widget capture">
+          <div class="capture-head">
+            <span class="label">Capture</span>
+            <span class="label mute" id="add-default"></span>
+          </div>
+          <label class="sr" for="add-line">Capture line</label>
+          <textarea id="add-line" rows="3" placeholder="@acme login cPanel user=admin"
+                    autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done"></textarea>
+          <div class="parse" id="parse" aria-live="polite"></div>
+        </div>
+
+        <div class="widget secret-panel" id="secret-panel" hidden>
+          <div class="capture-head">
+            <span class="label"><span class="dot red sm"></span> <span id="secret-label">Password</span></span>
+            <span class="label mute" id="secret-for"></span>
+          </div>
+          <input class="field" id="secret-input" type="password" autocomplete="new-password"
+                 autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type it, or generate one">
+          <div class="btn-row">
+            <button class="btn btn-ghost" type="button" id="secret-gen">Generate</button>
+            <button class="btn btn-ghost" type="button" id="secret-skip" hidden>Skip</button>
+            <button class="btn btn-ghost" type="button" id="secret-cancel">Cancel</button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="add-btn" type="submit">Save</button>
+
+        <div class="chip-group">
+          <span class="label">Where</span>
+          <div class="chips wrap" id="where-chips"></div>
+        </div>
+        <div class="chip-group">
+          <span class="label">Type</span>
+          <div class="chips wrap" id="kind-chips"></div>
+        </div>
+        <div class="chip-group">
+          <span class="label">When</span>
+          <div class="chips wrap" id="when-chips"></div>
+        </div>
+        <div class="chip-group">
+          <span class="label">More</span>
+          <div class="chips wrap" id="more-chips"></div>
+        </div>
+        <p class="syntax">
+          <code>@where</code> first, then a type word. <code>!when</code> sets a reminder,
+          <code>#tag</code> tags, <code>k=v</code> adds fields, <code>--</code> starts the body.
+          Passwords are never typed in the line; ONISM asks for them.
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Main">
+    <button class="tab" data-tab="today" type="button"><span class="tab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.2 12 4.5l8 6.7V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-7.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.5 20.5v-5.2h5v5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Today</span></button>
+    <button class="tab" data-tab="days" type="button"><span class="tab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Days</span></button>
+    <button class="tab" data-tab="search" type="button"><span class="tab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 16l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>All</span></button>
+    <button class="tab" data-tab="add" type="button"><span class="tab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8.2v7.6M8.2 12h7.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Add</span></button>
+    <button class="tab" data-tab="servers" type="button"><span class="tab-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M7.5 10l2.8 2.3-2.8 2.3M12.5 14.8h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>SSH</span></button>
+  </nav>
+</div>
+
+<!-- Item sheet -->
+<div class="sheet-wrap" id="sheet" hidden>
+  <div class="sheet-scrim" id="sheet-scrim"></div>
+  <article class="sheet" role="dialog" aria-modal="true" aria-labelledby="item-title">
+    <div class="sheet-bar">
+      <span class="grab" aria-hidden="true"></span>
+      <button class="icon-btn" id="sheet-close" type="button" aria-label="Close">
+        <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="sheet-body"></div>
+  </article>
+</div>
+
+<!-- Terminal (servers.js) -->
+<div class="term-wrap" id="term" hidden></div>
+<!-- A computer's screen (screen.js) -->
+<div class="scr-wrap" id="scr" hidden></div>
+<div class="srv-modal-wrap" id="srv-modal" hidden></div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="/app.js" defer></script>
+<script src="/servers.js" defer></script>
+<script src="/screen.js" defer></script>
+<script src="/renewals.js" defer></script>
+</body>
+</html>

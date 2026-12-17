@@ -1,0 +1,7 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# Add a line to today's work log (default project, or start with @where).
+source "$HOME/.vault/vault-phone-lib.sh"
+line=$(ask "Work log") || exit 0
+[[ -n ${line//[[:space:]]/} ]] || exit 0
+ensure_unlocked || exit 0
+if out=$(printf '%s' "$line" | vault log --stdin 2>&1); then toast "${out#logged · }"; else toast "${out#vault: }"; fi

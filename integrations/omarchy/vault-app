@@ -1,0 +1,9 @@
+#!/bin/bash
+# SUPER+ALT+A and the bar's App button: open the vault web app (DAYS, the
+# library, editing) in the browser. Starts `vault serve` in the background if
+# it isn't running; it listens on 127.0.0.1 only.
+set -uo pipefail
+source "$(dirname "$(readlink -f "$0")")/vault-lib.sh"
+
+vault_ensure_unlocked || exit 0
+out=$(vault serve --open --detach 2>&1) || vault_notify "ONISM app" "${out#vault: }" critical

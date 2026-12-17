@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher icon, the picture: knight (made by android/tools/make-icons.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="24" android:viewportHeight="24">
+    <group android:pivotX="12" android:pivotY="12" android:scaleX="0.5" android:scaleY="0.5">
+        <path android:fillColor="#FFFF7D8D" android:fillType="evenOdd" android:pathData="M8.800 7.300C8.800 4.400 10.900 2.700 14 2.700C15.700 2.700 16.800 3.500 17.200 4.600C15.200 4.400 14.300 5.500 14.300 7.300Z" />
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M5 10.400C5 8 7.600 7 12 7C16.400 7 19 8 19 10.400V13.2C19 17.2 15.9 19.9 12 21.2C8.1 19.9 5 17.2 5 13.2ZM7.600 11.300h8.800v1.700H7.600ZM12 14.650a0.950 0.950 0 0 1 0.500 1.760l0.450 1.690h-1.900l0.450-1.690a0.950 0.950 0 0 1 0.500-1.760Z" />
+    </group>
+</vector>

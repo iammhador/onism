@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="add" android:icon="@drawable/ic_sc_add" android:shortcutShortLabel="@string/sc_add">
+        <intent android:action="android.intent.action.VIEW" android:data="vault://view/add"
+            android:targetPackage="io.github.iammhador.vault" android:targetClass="io.github.iammhador.vault.AppActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="ssh" android:icon="@drawable/ic_sc_ssh" android:shortcutShortLabel="@string/sc_ssh">
+        <intent android:action="android.intent.action.VIEW" android:data="vault://view/servers"
+            android:targetPackage="io.github.iammhador.vault" android:targetClass="io.github.iammhador.vault.AppActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="renewals" android:icon="@drawable/ic_sc_renew" android:shortcutShortLabel="@string/sc_renew">
+        <intent android:action="android.intent.action.VIEW" android:data="vault://view/renewals"
+            android:targetPackage="io.github.iammhador.vault" android:targetClass="io.github.iammhador.vault.AppActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="days" android:icon="@drawable/ic_sc_days" android:shortcutShortLabel="@string/sc_days">
+        <intent android:action="android.intent.action.VIEW" android:data="vault://view/days"
+            android:targetPackage="io.github.iammhador.vault" android:targetClass="io.github.iammhador.vault.AppActivity" />
+    </shortcut>
+    <shortcut android:shortcutId="all" android:icon="@drawable/ic_sc_all" android:shortcutShortLabel="@string/sc_all">
+        <intent android:action="android.intent.action.VIEW" android:data="vault://view/search"
+            android:targetPackage="io.github.iammhador.vault" android:targetClass="io.github.iammhador.vault.AppActivity" />
+    </shortcut>
+</shortcuts>

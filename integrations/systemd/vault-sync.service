@@ -1,0 +1,7 @@
+[Unit]
+Description=ONISM: sync encrypted entries with R2
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/onism sync --quiet
+Nice=10

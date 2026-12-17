@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{if .Home}}ONISM documentation{{else}}{{.P.Title}} | ONISM documentation{{end}}</title>
+<meta name="description" content="{{.P.Desc}}">
+<meta property="og:title" content="{{.P.Title}}">
+<meta property="og:description" content="{{.P.Desc}}">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/Figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="docs.css">
+<script src="docs.js"></script>
+</head>
+<body>
+<a class="skip" href="#text">Skip to the text</a>
+<header class="top">
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+  <a class="brand" href="index.html"><img src="../icons/icon.svg" alt="" width="30" height="30"><b>ONISM</b><span>Documentation</span></a>
+  <div class="find" role="search">
+    <input type="search" id="q" placeholder="Search" aria-label="Search the documentation" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="hits">
+    <kbd>/</kbd>
+    <div id="hits" role="listbox" aria-label="Results" hidden></div>
+  </div>
+  <nav class="out" aria-label="Elsewhere">
+    <a href="../">Demo</a>
+    <a href="{{.Source}}">GitHub</a>
+    <button type="button" class="theme" aria-label="Dark or light"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 3a7 7 0 0 1 0 14z" fill="currentColor"/></svg></button>
+  </nav>
+</header>
+<div class="frame">
+  <nav class="menu" id="menu" aria-label="Pages">
+    {{range .Groups}}<h2>{{.Name}}</h2>
+    <ul>{{range .Pages}}
+      <li><a href="{{.Out}}"{{if eq .Out $.P.Out}} aria-current="page"{{end}}>{{.Menu}}</a></li>{{end}}
+    </ul>
+    {{end}}
+  </nav>
+  <main id="text" tabindex="-1">
+    <h1>{{.P.Title}}</h1>
+    {{.P.Body}}
+    <nav class="turn" aria-label="Next and previous page">
+      {{with .Prev}}<a href="{{.Out}}" rel="prev"><span>Before</span>{{.Menu}}</a>{{end}}
+      {{with .Next}}<a href="{{.Out}}" rel="next"><span>Next</span>{{.Menu}}</a>{{end}}
+    </nav>
+    <footer>Is something wrong or missing here? <a href="{{.Source}}/edit/master/{{.P.File}}">Change this page</a> or <a href="{{.Source}}/issues">tell us</a>.</footer>
+  </main>
+  {{if gt (len .P.Heads) 2}}<nav class="toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul>{{range .P.Heads}}{{if le .Level 3}}
+      <li{{if eq .Level 3}} class="sub"{{end}}><a href="#{{.ID}}">{{.Text}}</a></li>{{end}}{{end}}
+    </ul>
+  </nav>{{end}}
+</div>
+</body>
+</html>

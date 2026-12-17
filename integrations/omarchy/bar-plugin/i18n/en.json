@@ -1,0 +1,54 @@
+{
+  "title": "ONISM",
+  "state.unlocked": "Unlocked",
+  "state.locked": "Locked",
+  "state.uninit": "Not set up",
+  "state.missing": "Not installed",
+  "state.loading": "Checking…",
+
+  "uninit.body": "The vault isn't set up on this device yet. Set up opens a terminal with vault init.",
+  "missing.body": "The vault command wasn't found in ~/.local/bin or on PATH.",
+
+  "next.title": "Next up",
+  "next.count": { "one": "%1 in the next 24 h", "other": "%1 in the next 24 h" },
+  "next.overdueCount": { "one": "%1 overdue", "other": "%1 overdue" },
+  "next.empty": "Nothing due",
+  "next.notLoaded": "Unlock once to load reminders",
+  "next.more": { "one": "+%1 more", "other": "+%1 more" },
+  "next.asOf": "As of %1",
+
+  "when.now": "now",
+  "when.in.minutes": { "one": "in %1 min", "other": "in %1 min" },
+  "when.overdue.now": "just overdue",
+  "when.overdue.minutes": { "one": "%1 min late", "other": "%1 min late" },
+  "when.overdue.hours": { "one": "%1 h late", "other": "%1 h late" },
+  "when.overdue.days": { "one": "%1 day late", "other": "%1 days late" },
+  "when.tomorrow": "Tmrw %1",
+  "when.meetingNow": "on now",
+
+  "ago.now": "just now",
+  "ago.minutes": { "one": "%1 min ago", "other": "%1 min ago" },
+  "ago.hours": { "one": "%1 h ago", "other": "%1 h ago" },
+  "ago.days": { "one": "%1 day ago", "other": "%1 days ago" },
+
+  "sync.off": "Sync not set up",
+  "sync.running": "Syncing…",
+  "sync.error": "Sync failed: %1",
+  "sync.last": "Synced %1",
+  "sync.never": "Never synced",
+
+  "groups.label": "Groups",
+
+  "action.search": "Search",
+  "action.add": "Add",
+  "action.log": "Log",
+  "action.app": "App",
+  "action.sync": "Sync",
+  "action.lock": "Lock",
+  "action.unlock": "Unlock",
+  "action.setup": "Set up",
+
+  "notify.syncFailed": "Sync failed",
+  "notify.lockFailed": "Couldn't lock",
+  "notify.synced": "Synced"
+}

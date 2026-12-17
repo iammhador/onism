@@ -1,0 +1,29 @@
+/* The slim bar above the app, and the loading screen. */
+:root { --demo-bar: 32px; --sat: calc(env(safe-area-inset-top, 0px) + var(--demo-bar)); }
+.demo-bar {
+  position: fixed; left: 0; right: 0; top: 0; z-index: 100;
+  height: calc(env(safe-area-inset-top, 0px) + var(--demo-bar)); padding: env(safe-area-inset-top, 0px) 16px 0;
+  display: flex; align-items: center; justify-content: center; gap: 14px;
+  background: var(--card3); color: var(--fg); font: 500 13px/1 var(--sans); white-space: nowrap;
+}
+.demo-bar a { color: inherit; font-weight: 650; text-underline-offset: 3px; padding: 8px 0; }
+.demo-bar .wide { color: var(--fg2); }
+@media (max-width: 620px) { .demo-bar { justify-content: space-between; } .demo-bar .wide { display: none; } }
+
+/* What covers the app stays below the bar. */
+.sheet-wrap, .viewer { top: var(--sat); }
+@media (min-width: 560px) and (max-width: 1099px) { .sheet { height: calc(100dvh - 48px - var(--demo-bar)); } }
+
+.demo-load {
+  position: fixed; inset: 0; z-index: 90; display: grid; place-content: center; justify-items: center; gap: 20px;
+  padding: 32px; background: var(--bg); color: var(--fg2); font: 500 15px/1.5 var(--sans); text-align: center;
+}
+.demo-load p { margin: 0; max-width: 40ch; text-wrap: balance; }
+.demo-line { width: 200px; height: 3px; border-radius: 2px; background: var(--card2); overflow: hidden; }
+.demo-line i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .25s ease-out; }
+.demo-load.failed .demo-line { display: none; }
+.demo-load.failed p { color: var(--fg); }
+
+.demo-tip { margin: 14px 0 0; color: var(--fg2); font-size: 14px; text-align: center; }
+.demo-fillin { border: 0; background: none; padding: 8px 4px; color: var(--fg); font: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .demo-line i { transition: none; } }

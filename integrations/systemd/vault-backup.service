@@ -1,0 +1,7 @@
+[Unit]
+Description=ONISM: daily encrypted backup (keeps the newest 14)
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/onism backup --auto --quiet
+Nice=10

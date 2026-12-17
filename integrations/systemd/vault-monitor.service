@@ -1,0 +1,6 @@
+[Unit]
+Description=ONISM: check servers, websites and Claude Code sessions
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/onism monitor --once --quiet

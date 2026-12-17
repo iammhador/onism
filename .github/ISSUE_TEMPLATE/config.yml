@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/iammhador/onism/security/advisories/new
+    about: Please report it privately, not in a public issue.
+  - name: Guides
+    url: https://github.com/iammhador/onism/blob/master/docs/GUIDE.md
+    about: How everything works, and what to do when something looks wrong.

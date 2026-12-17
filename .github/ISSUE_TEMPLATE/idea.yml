@@ -1,0 +1,23 @@
+name: An idea
+description: Something ONISM could do, or do better
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please use made-up names in examples. **Never paste a password, a key or a file from your ONISM folder.**
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do you want to do?
+      description: The situation you are in, more than the button you would like.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it work?
+  - type: textarea
+    id: now
+    attributes:
+      label: How do you do it now?

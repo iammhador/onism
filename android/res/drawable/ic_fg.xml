@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher icon, the picture: oni (made by android/tools/make-icons.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="24" android:viewportHeight="24">
+    <group android:pivotX="12" android:pivotY="12" android:scaleX="0.5" android:scaleY="0.5">
+        <path android:fillColor="#FFFFD98A" android:fillType="evenOdd" android:pathData="M6.900 7.600Q5.500 5 6.500 2.500Q8.500 4.500 10.100 7.200ZM17.100 7.600Q18.500 5 17.500 2.500Q15.500 4.500 13.900 7.200Z" />
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M5 9.200Q5 7 7.600 7H16.400Q19 7 19 9.200V13.2C19 17.2 15.9 19.9 12 21.2C8.1 19.9 5 17.2 5 13.2ZM7.500 11.100L10.800 12.400V13a1 1 0 0 1-1 1H8.500a1 1 0 0 1-1-1ZM16.500 11.100L13.200 12.400V13a1 1 0 0 0 1 1H15.500a1 1 0 0 0 1-1ZM12 14.650a0.950 0.950 0 0 1 0.500 1.760l0.450 1.690h-1.900l0.450-1.690a0.950 0.950 0 0 1 0.500-1.760Z" />
+    </group>
+</vector>

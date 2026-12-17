@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Launcher icon, the picture: owl (made by android/tools/make-icons.py) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="24" android:viewportHeight="24">
+    <group android:pivotX="12" android:pivotY="12" android:scaleX="0.5" android:scaleY="0.5">
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M5 4.400Q5.800 7.300 8.600 7.400Q12 6.700 15.400 7.400Q18.200 7.300 19 4.400V13.2C19 17.2 15.9 19.9 12 21.2C8.1 19.9 5 17.2 5 13.2ZM6.700 12.100a2.300 2.300 0 1 0 4.600 0a2.300 2.300 0 1 0-4.600 0ZM8 12.100a1 1 0 1 0 2 0a1 1 0 1 0-2 0ZM12.700 12.100a2.300 2.300 0 1 0 4.600 0a2.300 2.300 0 1 0-4.600 0ZM14 12.100a1 1 0 1 0 2 0a1 1 0 1 0-2 0ZM12 14.650a0.950 0.950 0 0 1 0.500 1.760l0.450 1.690h-1.900l0.450-1.690a0.950 0.950 0 0 1 0.500-1.760Z" />
+    </group>
+</vector>

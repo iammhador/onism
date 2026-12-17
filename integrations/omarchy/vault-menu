@@ -1,0 +1,111 @@
+#!/bin/bash
+# SUPER+ALT+V: search the vault, pick an item, then pick what to do with it.
+# SUPER+ALT+D runs it as `vault-menu week`: the next seven days, day by day.
+# SUPER+ALT+P runs it as `vault-menu fill`: pick a login, and vault types the
+# username, Tab and password into the page that had focus.
+set -uo pipefail
+source "$(dirname "$(readlink -f "$0")")/vault-lib.sh"
+
+vault_ensure_unlocked || exit 0
+if [[ ${1:-} == fill ]]; then
+  rows=$(vault ls login --menu 2>/dev/null) || { vault_notify "ONISM" "could not read the vault" critical; exit 1; }
+  if [[ -z $rows ]]; then
+    vault_notify "No saved logins" "Add one with SUPER+ALT+N → Password"
+    exit 0
+  fi
+  sel=$(omarchy-menu-select "Fill login into the page" -- --width 640 <<<"$rows") || exit 0
+  id=${sel##* · }
+  if ! out=$(vault fill "$id" 2>&1); then
+    vault_notify "ONISM" "${out#vault: }" critical
+  fi
+  exit 0
+elif [[ ${1:-} == week ]]; then
+  rows=$(vault week --menu 2>/dev/null) || { vault_notify "ONISM" "could not read the vault" critical; exit 1; }
+  menu_title="ONISM  ·  next 7 days"
+  empty=("Nothing this week" "No meetings, reminders or notes in the next seven days")
+else
+  rows=$(vault ls --menu 2>/dev/null) || { vault_notify "ONISM" "could not read the vault" critical; exit 1; }
+  menu_title="ONISM"
+  empty=("ONISM is empty" "Add something with SUPER+ALT+N")
+fi
+if [[ -z $rows ]]; then
+  vault_notify "${empty[0]}" "${empty[1]}"
+  exit 0
+fi
+
+sel=$(omarchy-menu-select "$menu_title" -- --width 760 <<<"$rows") || exit 0
+id=${sel##* · }          # the subtext ends with the item id
+title=${sel%%$'\t'*}
+
+acts=$(vault actions --menu "$id" 2>/dev/null) || exit 1
+act=$(omarchy-menu-select "$title" -- --width 520 <<<"$acts") || exit 0
+key=${act##*$'\t'}
+
+case $key in
+get:*)
+  if out=$(vault get "$id" "${key#get:}" 2>&1); then
+    vault_notify "Copied" "$out"
+  else
+    vault_notify "ONISM" "$out" critical
+  fi
+  ;;
+otp)
+  if out=$(vault otp "$id" 2>&1); then
+    vault_notify "Copied" "$out"
+  else
+    vault_notify "ONISM" "${out#vault: }" critical
+  fi
+  ;;
+ssh)
+  # vault ssh copies a saved password first, then runs ssh in the terminal.
+  vault_term "ssh $title" vault ssh "$id"
+  ;;
+open:url)
+  url=$(vault get "$id" url --print) && xdg-open "$url" >/dev/null 2>&1 &
+  ;;
+show)
+  vault_term "ONISM" bash -c 'vault show "$1"; echo; read -rsn1 -p "press any key"' _ "$id"
+  ;;
+append)
+  line=$(omarchy-menu-input "Add a line to: $title" --width 640) || exit 0
+  [[ -n ${line//[[:space:]]/} ]] || exit 0
+  if out=$(printf '%s' "$line" | vault append "$id" --stdin 2>&1); then
+    vault_notify "Added" "$out"
+  else
+    vault_notify "ONISM" "$out" critical
+  fi
+  ;;
+done)
+  out=$(vault done "$id" 2>&1) && vault_notify "Done" "$out"
+  ;;
+fill)
+  out=$(vault fill "$id" 2>&1) || vault_notify "ONISM" "${out#vault: }" critical
+  ;;
+share)
+  # Text only, never passwords. The file stays in this user's private
+  # runtime dir until LocalSend has sent it, then is removed after 10 minutes.
+  # A private folder per share (mktemp makes it 0700 and unique), named
+  # after the title so the other side sees a sensible file name.
+  [[ -n ${XDG_RUNTIME_DIR:-} ]] || { vault_notify "ONISM" "XDG_RUNTIME_DIR is not set" critical; exit 1; }
+  dir=$(mktemp -d "$XDG_RUNTIME_DIR/vault-share.XXXXXX") || exit 1
+  name=$(printf '%s' "${title:0:60}" | tr -c '[:alnum:] _-' '_')
+  f="$dir/${name:-vault}.txt"
+  if vault share "$id" >"$f" 2>/dev/null; then
+    omarchy-menu-share file "$f"
+    systemd-run --user --quiet --collect --on-active=10m rm -rf "$dir" >/dev/null 2>&1
+  else
+    rm -rf "$dir"
+    vault_notify "ONISM" "could not read that item" critical
+  fi
+  ;;
+pin | unpin | archive | unarchive)
+  if out=$(vault "$key" "$id" 2>&1); then
+    vault_notify "${out%% · *}" "${out#* · }"
+  else
+    vault_notify "ONISM" "${out#vault: }" critical
+  fi
+  ;;
+edit)
+  vault_term "ONISM edit" vault edit "$id"
+  ;;
+esac
