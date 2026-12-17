@@ -99,7 +99,7 @@ func (h *Host) terminal(in io.Reader, t *term, cmd string) int {
 		}
 		t.print(claudeSample)
 	default:
-		t.print(dim + "A demo server, inside your browser.\nTry: ls, df -h, git log, help" + off + "\n")
+		t.print(dim + "A demo server, inside your browser.\nTry: ls, df -h, cd harbour-cafe, git log, help" + off + "\n")
 	}
 	s.edit(in, t)
 	return 0

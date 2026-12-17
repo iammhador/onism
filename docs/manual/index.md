@@ -6,7 +6,7 @@ ONISM keeps your notes, passwords, reminders, calendar and servers in one encryp
 
 ## Start here
 
-1. **Look at it first, if you like.** The [demo](https://iammhador.github.io/onism/) is the real app with made-up data, in your browser.
+1. **Look at it first, if you like.** The [demo](https://iammhador.github.io/onism/demo/) is the real app with made-up data, in your browser.
 2. **Install it:** on [Linux](../INSTALL-LINUX.md) or on [Android](../INSTALL-ANDROID.md). It takes about two minutes.
 3. **Learn the basics:** [your first ten minutes](first-steps.md).
 4. **Two devices?** [Sync them](../SYNC-CLOUDFLARE-R2.md) through a storage bucket of your own. With one device you can skip this.

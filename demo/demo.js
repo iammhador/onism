@@ -254,12 +254,13 @@
       tip.append(fill);
       $("lock-btn").after(tip);
       $("demo-load").remove();
-      started();
-      // The app's own scripts start now: everything that they need is there.
+      // The app's own scripts start now. The engine answers when all of them
+      // are there: it is so fast that the first page would miss a part.
       (async () => {
         for (const src of document.body.dataset.scripts.split(" ")) {
           await new Promise((ok, no) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = no; document.body.append(s); });
         }
+        started();
       })().catch(() => location.reload());
     },
   };

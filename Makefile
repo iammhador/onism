@@ -68,14 +68,15 @@ apk:
 demo:
 	demo/build.sh
 
-# The documentation website, from docs/manual (dist/demo/docs). It stops when
-# a link or a picture doesn't exist.
+# The documentation, from docs/manual (dist/site/docs). It stops when a link
+# or a picture doesn't exist.
 docs:
-	cd docs/site && go run . ../.. ../../dist/demo/docs
+	cd docs/site && go run . ../.. ../../dist/site/docs
 
-# Both, as they are on GitHub Pages.
-website: demo
-	$(MAKE) docs
+# All of the website as it is on GitHub Pages, in dist/site: the product page,
+# the demo and the documentation.
+website:
+	site/build.sh
 
 # Downloads for everyone, in dist/release: built and signed, not uploaded.
 release:

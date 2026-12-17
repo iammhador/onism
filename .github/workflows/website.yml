@@ -1,4 +1,4 @@
-# The website on GitHub Pages: the online demo, and the documentation beside it. Needs: Settings > Pages > Source: GitHub Actions.
+# The website on GitHub Pages: the product page, the online demo (/demo) and the documentation (/docs). Needs: Settings > Pages > Source: GitHub Actions.
 name: Website
 
 on:
@@ -28,7 +28,7 @@ jobs:
       - run: make website
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: dist/demo
+          path: dist/site
 
   publish:
     needs: build

@@ -2,9 +2,11 @@
 
 Notes, passwords, reminders, calendar and your servers, in one encrypted app for Linux and Android.
 
+**[iammhador.github.io/onism](https://iammhador.github.io/onism/)** shows what it does, with pictures.
+
 Your data is on your own devices, encrypted with your passphrase. There is no ONISM account and no ONISM server. To use it on several devices, you connect a storage bucket of your own at Cloudflare. Only encrypted data goes there.
 
-**[Try it in your browser](https://iammhador.github.io/onism/)**: the real app with made-up data. Nothing to install, no account. What you type stays in that tab and is gone when you close it.
+**[Try it in your browser](https://iammhador.github.io/onism/demo/)**: the real app with made-up data. Nothing to install, no account. What you type stays in that tab and is gone when you close it.
 
 **[Read the documentation](https://iammhador.github.io/onism/docs/)**: how to install and use it, step by step, with pictures.
 

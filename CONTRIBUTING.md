@@ -17,7 +17,7 @@ For anything bigger than a small fix, open an issue first. It would be a pity if
    make build                  # writes bin/onism
    make test                   # go vet and all tests
    tests/web-lint/run.sh       # finds names in the page's scripts that don't exist
-   make website                # builds the online demo in dist/demo, and the documentation in dist/demo/docs
+   make website                # builds the whole website in dist/site: the product page, the demo and the documentation
    tests/public-check.sh       # finds secrets and private addresses in the files
    ```
 

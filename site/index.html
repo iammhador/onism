@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ONISM: notes, passwords and servers in one encrypted app</title>
+<meta name="description" content="A free, open source app for Linux and Android. Notes, passwords, reminders, calendar and your servers, encrypted on your own devices. No account.">
+<link rel="canonical" href="https://iammhador.github.io/onism/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iammhador.github.io/onism/">
+<meta property="og:title" content="ONISM: notes, passwords and servers in one encrypted app">
+<meta property="og:description" content="Free and open source, for Linux and Android. Encrypted on your own devices. No account.">
+<meta property="og:image" content="https://iammhador.github.io/onism/img/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="ONISM on a computer and on a phone">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#8e1538">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/Figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+
+<div class="red">
+  <header class="top wrap">
+    <a class="brand" href="./"><img src="icons/icon.svg" alt="" width="34" height="34">ONISM</a>
+    <nav aria-label="Main">
+      <a class="wide" href="#features">Features</a>
+      <a class="wide" href="#data">Your data</a>
+      <a class="mid" href="demo/">Demo</a>
+      <a href="docs/">Documentation</a>
+      <a href="https://github.com/iammhador/onism">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="hero wrap">
+    <div class="say">
+      <h1>Notes, passwords and servers in one app. Only you can open it.</h1>
+      <p>ONISM is free and open source, for Linux and Android. Everything is encrypted on your own devices. You don't need an account.</p>
+      <p class="go"><a class="btn gold" href="#install">Install ONISM</a><a class="btn line" href="demo/">Try the demo</a></p>
+    </div>
+    <!-- The oni looks over the edge of the app's window. -->
+    <svg class="oni" viewBox="4.4 2 15.2 19.6" aria-hidden="true"><path fill="#ffd98a" d="M6.9 7.6Q5.5 5 6.5 2.5Q8.5 4.5 10.1 7.2ZM17.1 7.6Q18.5 5 17.5 2.5Q15.5 4.5 13.9 7.2Z"/><path fill="#fff" fill-rule="evenodd" d="M5 9.2Q5 7 7.6 7H16.4Q19 7 19 9.2V13.2C19 17.2 15.9 19.9 12 21.2C8.1 19.9 5 17.2 5 13.2ZM7.5 11.1L10.8 12.4V13a1 1 0 0 1-1 1H8.500a1 1 0 0 1-1-1ZM16.5 11.100L13.2 12.400V13a1 1 0 0 0 1 1H15.500a1 1 0 0 0 1-1Z"/></svg>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+  <section class="stage wrap" aria-label="The app">
+    <div class="window" id="window">
+      <picture><source media="(max-width: 640px)" srcset="img/phone-today.webp" width="780" height="1600"><img src="img/today.webp" width="1800" height="1170" alt="The Today page: one late reminder, what is due next, and what must be paid soon" fetchpriority="high"></picture>
+    </div>
+    <p class="start"><button type="button" class="btn dark" id="start" hidden>Use the app here</button><span id="start-text">This is the real app with made-up data. <a href="demo/">Open the demo</a> and try it: nothing to install, and nothing you type is saved.</span></p>
+  </section>
+
+  <section class="wrap chapter" id="features">
+    <h2>Your day, on one page</h2>
+    <p class="lead">Open ONISM in the morning and see what is late, what comes next and what you did.</p>
+    <div class="switch">
+      <div class="row on">
+        <button type="button" aria-expanded="true">Calendar</button>
+        <p>Meetings and reminders by day, and a link for your other calendar app. <a href="docs/reminders-and-calendar.html#the-calendar">Use the calendar</a></p>
+        <figure><picture><source media="(max-width: 640px)" srcset="img/phone-days.webp" width="780" height="1240"><img src="img/days.webp" width="1800" height="1170" loading="lazy" alt="A month with dots for meetings, reminders and notes, and one day in detail"></picture></figure>
+      </div>
+      <div class="row">
+        <button type="button" aria-expanded="false">Reminders</button>
+        <p>ONISM tells you on time, also while it is locked. <a href="docs/reminders-and-calendar.html">How reminders work</a></p>
+        <figure><picture><source media="(max-width: 640px)" srcset="img/phone-reminder.webp" width="780" height="1240"><img src="img/reminder.webp" width="1800" height="1170" loading="lazy" alt="The form for a new reminder: Send the invoice to Sam, tomorrow at 10"></picture></figure>
+      </div>
+      <div class="row">
+        <button type="button" aria-expanded="false">Notes, photos and files</button>
+        <p>With tags and projects, and a work log with one line for each thing you did. <a href="docs/notes-and-files.html">Write a note</a></p>
+        <figure><picture><source media="(max-width: 640px)" srcset="img/phone-note.webp" width="780" height="1240"><img src="img/add-note.webp" width="1800" height="1170" loading="lazy" alt="The form for a new note: where it goes, the text, tags and files"></picture></figure>
+      </div>
+      <div class="row">
+        <button type="button" aria-expanded="false">Bills, subscriptions, domains</button>
+        <p>See what they cost each month, and hear about them before they are due. <a href="docs/renewals.html">Add a bill</a></p>
+        <figure><picture><source media="(max-width: 640px)" srcset="img/phone-renewals.webp" width="780" height="1240"><img src="img/renewals.webp" width="1800" height="1170" loading="lazy" alt="Two renewals with the days left, and what all of them cost in a month and in a year"></picture></figure>
+      </div>
+      <div class="row">
+        <button type="button" aria-expanded="false">Search</button>
+        <p>One search for everything, with filters for project, type and tag. <a href="docs/add-and-find.html">Find things</a></p>
+        <figure><picture><source media="(max-width: 640px)" srcset="img/phone-all.webp" width="780" height="1240"><img src="img/all.webp" width="1800" height="1170" loading="lazy" alt="The search page with filters for places, types and tags"></picture></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap chapter pass">
+    <div>
+      <h2>Passwords and 2FA codes</h2>
+      <p class="lead">A password manager is built in, so a login sits beside the project it belongs to.</p>
+      <ul>
+        <li>Makes strong passwords, and clears a copied one from the clipboard after 20 seconds</li>
+        <li>Shows the 6-digit codes for two-step login</li>
+        <li>Fills in logins on Android</li>
+        <li>Finds weak and reused passwords, and checks for leaked ones when you ask</li>
+        <li>Brings in your logins from Bitwarden</li>
+      </ul>
+      <p><a href="docs/passwords.html">More about passwords</a></p>
+    </div>
+    <figure><picture><source media="(max-width: 640px)" srcset="img/phone-login.webp" width="780" height="1240"><img src="img/login.webp" width="1800" height="1170" loading="lazy" alt="An open login: username, website, the password as dots with Copy and Reveal, and a 2FA code"></picture></figure>
+  </section>
+
+  <section class="wrap chapter">
+    <h2>Your servers, from the sofa</h2>
+    <p class="lead">ONISM connects over SSH and keeps your keys encrypted. It works from your phone too.</p>
+    <div class="switch flip">
+      <div class="row on">
+        <button type="button" aria-expanded="true">All servers at once</button>
+        <p>Processor, memory, disk and network, with alerts when something is wrong. <a href="docs/servers.html">Add a server</a></p>
+        <figure><picture><source media="(max-width: 640px)" srcset="img/phone-servers.webp" width="780" height="1240"><img src="img/servers.webp" width="1800" height="1170" loading="lazy" alt="Six servers, each with rings for processor, memory, disk and network"></picture></figure>
+      </div>
+      <div class="row">
+        <button type="button" aria-expanded="false">Terminal</button>
+        <p>With tabs, and the commands you save. Your work keeps running when you close it. <a href="docs/terminal.html">Use the terminal</a></p>
+        <figure><picture><source media="(max-width: 640px)" srcset="img/phone-terminal.webp" width="780" height="1240"><img src="img/terminal.webp" width="1600" height="1067" loading="lazy" alt="A terminal on a server, with a list of files and the last changes in git"></picture></figure>
+      </div>
+      <div class="row">
+        <button type="button" aria-expanded="false">Another computer's screen</button>
+        <p>See it, control it and hear it, from your phone too. <a href="docs/screen.html">Set up the screen</a></p>
+        <figure><img src="img/screen.webp" width="1800" height="1170" loading="lazy" alt="The desktop of another computer with an editor and a terminal, and a row of keys below it"></figure>
+      </div>
+      <div class="row">
+        <button type="button" aria-expanded="false">One server, all its tools</button>
+        <p>Files, Docker, running websites, port forwards and services. <a href="docs/server-tools.html">See the tools</a></p>
+        <figure><picture><source media="(max-width: 640px)" srcset="img/phone-server.webp" width="780" height="1240"><img src="img/server.webp" width="1800" height="1170" loading="lazy" alt="One server: buttons for terminal, files and screen, the load, and the websites that run on it"></picture></figure>
+      </div>
+      <div class="row">
+        <button type="button" aria-expanded="false">Websites</button>
+        <p>Know when a site is down, or when its certificate or domain runs out. <a href="docs/servers.html#watch-a-website">Watch a website</a></p>
+        <figure><picture><source media="(max-width: 640px)" srcset="img/phone-sites.webp" width="780" height="1240"><img src="img/sites.webp" width="1800" height="1170" loading="lazy" alt="Three watched websites with answer time, and the days left for certificate and domain"></picture></figure>
+      </div>
+      <div class="row">
+        <button type="button" aria-expanded="false">Claude Code</button>
+        <p>If you use it: see your sessions, and answer them from anywhere. <a href="docs/claude-code.html">Connect your sessions</a></p>
+        <figure><picture><source media="(max-width: 640px)" srcset="img/phone-claude.webp" width="780" height="1240"><img src="img/claude.webp" width="1800" height="1170" loading="lazy" alt="Two Claude Code sessions: one waits for permission, one is done"></picture></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="data" id="data">
+    <div class="wrap">
+      <h2>What others see of your data</h2>
+      <p class="lead">With one device, nothing leaves it. With two, they meet in a storage bucket that you own at Cloudflare. This is the same login on both sides.</p>
+      <div class="sides">
+        <figure>
+          <figcaption>On your device, with your passphrase</figcaption>
+          <dl class="plain">
+            <div><dt>Name</dt><dd>Harbour Café website</dd></div>
+            <div><dt>Username</dt><dd>studio@northbeam.example</dd></div>
+            <div><dt>Password</dt><dd>copper-violin-92-lantern</dd></div>
+            <div><dt>Note</dt><dd>Rosa can reset the account</dd></div>
+          </dl>
+        </figure>
+        <figure>
+          <figcaption>In the storage</figcaption>
+          <div class="sealed">
+            <p>v1/log/5f1c09e2a7b46d38/<wbr>0000000214.ve</p>
+            <p class="size">573 bytes</p>
+            <p class="noise" aria-hidden="true">VLT1 01 9c 41 e7 0b d2 5a 83 f6 1e 77 c0 3d a8 64 12 bf 90 2c e5 48 7b d1 06 9a f3 5e 21 c7 8d 30 b4 6f ea 19 52 a0 cc 37 84 fb 0d 68 93 2e b5 71 46 df</p>
+          </div>
+        </figure>
+      </div>
+      <div class="facts">
+        <p><strong>Cloudflare can see</strong> how many files there are, how big they are and when they came. It can't see titles, names or contents.</p>
+        <p><strong>Nobody can reset your passphrase.</strong> If you forget it, your data is gone. Write it on paper.</p>
+        <p><strong>No expert has audited ONISM yet.</strong> It uses known encryption (Argon2id and XChaCha20-Poly1305), and <a href="docs/security.html">the security page</a> says what it can't protect you from.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap fit">
+    <h2>Is it for you?</h2>
+    <div class="two">
+      <div>
+        <h3>Yes, if you</h3>
+        <ul>
+          <li>use Linux, and maybe an Android phone</li>
+          <li>work alone and want these things in one place</li>
+          <li>are happy to look after your own backups</li>
+        </ul>
+      </div>
+      <div>
+        <h3>No, if you need</h3>
+        <ul>
+          <li>iPhone, Windows or Mac</li>
+          <li>sharing with a team or family</li>
+          <li>autofill in a desktop browser</li>
+          <li>a way back in without the passphrase</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="red install" id="install">
+    <div class="wrap">
+      <h2>Install it in two minutes</h2>
+      <div class="two">
+        <div>
+          <h3>Linux</h3>
+          <p>On a 64-bit PC or ARM computer. Run this as your normal user, without <code>sudo</code>:</p>
+          <div class="code"><pre tabindex="0"><code>curl -fsSL https://github.com/iammhador/onism/releases/latest/download/install.sh | sh
+onism serve --open</code></pre><button type="button" class="copy" hidden>Copy</button></div>
+          <p>ONISM opens in your browser. <a href="docs/install-linux.html">Every step, and how to read the script first</a></p>
+        </div>
+        <div class="phone">
+          <div>
+            <h3>Android</h3>
+            <p>On Android 10 or newer. Download the app on your phone and open it.</p>
+            <p><a class="btn gold" href="https://github.com/iammhador/onism/releases/latest/download/onism.apk">Download onism.apk</a></p>
+            <p><a href="docs/install-android.html">Every step, with the questions Android asks</a></p>
+          </div>
+          <figure class="qr"><img src="img/apk-qr.svg" width="148" height="148" alt="QR code for the Android download"><figcaption>Scan with your phone</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap learn" id="learn">
+    <h2>Learn how to use it</h2>
+    <p class="lead">The <a href="docs/">documentation</a> has a page for each topic, with pictures and a search.</p>
+    <div class="shelf">
+      <div><h3>Start</h3><ul>
+        <li><a href="docs/first-steps.html">Your first ten minutes</a></li>
+        <li><a href="docs/sync-cloudflare-r2.html">Sync your devices</a></li>
+        <li><a href="docs/backups.html#bring-your-data-in-from-another-app">Bring your data in</a></li>
+      </ul></div>
+      <div><h3>Every day</h3><ul>
+        <li><a href="docs/add-and-find.html">Add and find things</a></li>
+        <li><a href="docs/passwords.html">Passwords and 2FA codes</a></li>
+        <li><a href="docs/autofill.html">Autofill on Android</a></li>
+      </ul></div>
+      <div><h3>Servers</h3><ul>
+        <li><a href="docs/servers.html">Add and watch servers</a></li>
+        <li><a href="docs/terminal.html">The terminal</a></li>
+        <li><a href="docs/screen.html">Another computer's screen</a></li>
+      </ul></div>
+      <div><h3>Look after it</h3><ul>
+        <li><a href="docs/backups.html">Backups and lost devices</a></li>
+        <li><a href="docs/troubleshooting.html">Problems and questions</a></li>
+        <li><a href="docs/commands.html">All commands</a></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="wrap open" id="open-source">
+    <h2>Open source, so you can check it</h2>
+    <p class="lead">All of ONISM is public under the <a href="https://github.com/iammhador/onism/blob/master/LICENSE">GNU GPL, version 3</a>. You may use, change and share it. If you pass on a changed version, its source goes with it.</p>
+    <ul class="ways">
+      <li><a href="https://github.com/iammhador/onism">Read the source code</a><span>Go, plain JavaScript and Java</span></li>
+      <li><a href="https://github.com/iammhador/onism/issues">Report a bug or suggest something</a><span>In public, on GitHub</span></li>
+      <li><a href="https://github.com/iammhador/onism/blob/master/CONTRIBUTING.md">Help to build it</a><span>How to set it up and test it</span></li>
+      <li><a href="docs/security.html#report-a-problem">Report a security problem</a><span>Privately, please</span></li>
+      <li><a href="https://github.com/iammhador/onism/blob/master/CHANGELOG.md">See what changed</a><span>In each version</span></li>
+    </ul>
+  </section>
+
+  <section class="wrap ask">
+    <h2>Questions</h2>
+    <details><summary>What does it cost?</summary><p>ONISM is free, without a paid version. Sync uses your own Cloudflare storage. It has a free part that is enough for most people, but Cloudflare asks for a card. <a href="docs/sync-cloudflare-r2.html#what-it-costs">What sync costs</a></p></details>
+    <details><summary>Do I need Cloudflare?</summary><p>No. Without sync, ONISM works on each device by itself. You need it only to have the same data on two or more devices. Other S3 storage can work too. <a href="docs/sync-cloudflare-r2.html#other-s3-services">Other services</a></p></details>
+    <details><summary>Does it work without internet?</summary><p>Yes. Your data is on the device. Sync, servers and checks for leaked passwords need a connection.</p></details>
+    <details><summary>What happens if I lose my phone?</summary><p>Your data is encrypted, and with sync or a copied backup you still have it. <a href="docs/backups.html#you-lost-a-device">What to do then</a></p></details>
+    <details><summary>Does ONISM collect anything about me?</summary><p>No. It sends no statistics. It asks GitHub for new versions, and you can turn that off. <a href="docs/security.html#what-onism-connects-to">Everything it connects to</a></p></details>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p><img src="icons/icon.svg" alt="" width="28" height="28"> ONISM is made in free time by <a href="https://github.com/iammhador">iammhador</a> and contributors.</p>
+  <p>This website has no cookies and no statistics. GitHub hosts it.</p>
+</footer>
+</body>
+</html>

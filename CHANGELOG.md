@@ -7,7 +7,7 @@ The newest version is at the top.
 The first public version.
 
 - ONISM is open source, under the GNU GPL, version 3.
-- **A demo in the browser:** [try ONISM](https://iammhador.github.io/onism/) with made-up data, without installing it.
+- **A demo in the browser:** [try ONISM](https://iammhador.github.io/onism/demo/) with made-up data, without installing it.
 - **Documentation:** [a website](https://iammhador.github.io/onism/docs/) with one page for each topic, pictures and a search.
 - **Linux:** one command installs it on any distribution with a 64-bit PC or ARM processor. Before, it was made for one desktop (Omarchy).
 - **Android:** the app is a normal download for any phone with Android 10 or newer.

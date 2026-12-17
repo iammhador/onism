@@ -14,7 +14,7 @@ rm -f "$out/sw.js" "$out/manifest.webmanifest"
 cp docs/GUIDE.md "$out/guide.md"
 cp THIRD_PARTY.md "$out/third_party.md"
 cp LICENSE "$out/license.txt"
-cp demo/demo.js demo/demo.css demo/404.html "$out"/
+cp demo/demo.js demo/demo.css "$out"/
 
 root=$(go env GOROOT)
 for f in "$root/lib/wasm/wasm_exec.js" "$root/misc/wasm/wasm_exec.js"; do
@@ -54,7 +54,7 @@ awk -v csp="$csp" -v size="$size" '
   /<title>/ { print "<title>ONISM demo</title>"; next }
   /<body>/ {
     print "<body data-size=\"" size "\" data-scripts=\"@SCRIPTS@\">"
-    print "<div class=\"demo-bar\"><span>Demo with made-up data<span class=\"wide\">. What you type stays in this tab.</span></span><a href=\"https://github.com/iammhador/onism\" target=\"_blank\" rel=\"noopener\">Get ONISM</a><a href=\"docs/\" target=\"_blank\" rel=\"noopener\">How to use it</a></div>"
+    print "<div class=\"demo-bar\"><span>Demo with made-up data<span class=\"wide\">. What you type stays in this tab.</span></span><a href=\"../#install\" target=\"_blank\" rel=\"noopener\">Get ONISM</a><a href=\"../docs/\" target=\"_blank\" rel=\"noopener\">How to use it</a></div>"
     print "<div class=\"demo-load\" id=\"demo-load\" role=\"status\"><img src=\"icons/icon.svg\" alt=\"\" width=\"72\" height=\"72\"><p id=\"demo-text\">Loading ONISM, 5 MB</p><div class=\"demo-line\"><i id=\"demo-fill\"></i></div><noscript><p>The demo needs JavaScript.</p></noscript></div>"
     next
   }

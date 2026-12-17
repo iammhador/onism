@@ -147,5 +147,11 @@ footer { color: var(--mute); font-size: 15px; }
   .turn a { flex-basis: 48%; }
   .code pre { padding: 50px 18px 16px; }
 }
+@media (max-width: 430px) {
+  .top { column-gap: 8px; padding-inline: 14px; }
+  .brand { gap: 7px; font-size: 16px; }
+  .out { gap: 0; }
+  .out a, .theme { padding-inline: 8px; }
+}
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 @media print { .top, .menu, .toc, .turn, .copy, footer { display: none; } .frame { display: block; } }
